@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Inventory Management System Project</p>
+            <h1>Inventory Management System</h1>
+        </div>
+          </header>
+
+    <main class="layout">
+        <section class="panel entry-panel">
+            <div class="section-title">
+                <h2>Add Product</h2>
+                <p>Enter Product ID, Name, Price and Quantity.</p>
+            </div>
+
+            <form id="productForm" class="product-form">
+                <input type="hidden" id="mode" value="add">
+                <label>
+                    Product ID
+                    <input id="productId" type="text" placeholder="Example: P101" required>
+                </label>
+                <label>
+                    Product Name
+                    <input id="productName" type="text" placeholder="Example: Keyboard" required>
+                </label>
+                <div class="form-row">
+                    <label>
+                        Price
+                        <input id="productPrice" type="number" min="0" step="0.01" placeholder="0.00" required>
+                    </label>
+                    <label>
+                        Quantity
+                        <input id="productQuantity" type="number" min="0" step="1" placeholder="0" required>
+                    </label>
+                </div>
+                <div class="actions">
+                    <button type="submit" id="submitButton">Add Product</button>
+                    <button type="button" id="cancelButton" class="ghost">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel search-panel">
+            <div class="section-title">
+                <h2>Search Product</h2>
+                <p>Search a product using its Product ID.</p>
+            </div>
+            <form id="searchForm" class="search-form">
+                <input id="searchId" type="text" placeholder="Enter Product ID" required>
+                <button type="submit">Search</button>
+            </form>
+            <article id="searchResult" class="result-box">
+                <span>No product selected.</span>
+            </article>
+        </section>
+
+        <section class="stats">
+            <article>
+                <span>Total Products</span>
+                <strong id="productCount">0</strong>
+            </article>
+            <article>
+                <span>Total Items</span>
+                <strong id="totalItems">0</strong>
+            </article>
+            <article>
+                <span>Inventory Value</span>
+                <strong id="totalValue">$0.00</strong>
+            </article>
+            <article>
+                <span>Low Stock</span>
+                <strong id="lowStock">0</strong>
+            </article>
+        </section>
+
+        <section class="panel table-panel">
+            <div class="section-title">
+                <h2>Display Products</h2>
+                <p>All saved product details are shown here.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast">Ready</div>
+    <script src="app.js"></script>
+</body>
+</html>
