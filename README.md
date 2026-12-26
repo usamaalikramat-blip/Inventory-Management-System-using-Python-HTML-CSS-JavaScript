@@ -1,129 +1,61 @@
-# 📦 Inventory Management System
+# Inventory Management System
 
-A complete Inventory Management System built using **Python, HTML, CSS, JavaScript, and JSON**. This project helps users manage inventory records through a clean web interface and a Python backend.
+A Python and web-based inventory application for managing products, stock levels and total inventory value. Developed for an educational programming project by Annas, Qasam and Usama.
 
----
+## Features
+- Add, list, search, update and delete products via a web interface
+- Inventory summary and stock status (in stock, low stock, out of stock)
+- JSON file storage and a Python HTTP API
+- Input validation and straightforward responsive interface
 
-## 🚀 Features
+## Technology
+Python (standard library) · HTML · CSS · JavaScript · JSON
 
-- Add New Products
-- Update Existing Products
-- Delete Products
-- Search Products
-- View All Products
-- Inventory Summary
-- Stock Status Report
-- JSON File Storage
-- Simple Web Interface
-- REST API Support
+## Quick start
 
----
-
-## 🛠 Technologies Used
-
-- Python
-- HTML5
-- CSS3
-- JavaScript
-- JSON
-- HTTP Server
-
----
-
-## 📂 Project Structure
-
-```
-Inventory Management System/
-│
-├── Inventry_Managment_System.py
-├── inventory.json
-├── index.html
-├── style.css
-├── app.js
-├── server.out.log
-├── server.err.log
-└── __pycache__/
-```
-
----
-
-## ⚙️ How to Run
-
-### 1. Clone the Repository
+Requires Python 3. No third-party Python packages are needed.
 
 ```bash
-git clone https://github.com/your-username/Inventory-Management-System.git
-```
-
-### 2. Open the Project Folder
-
-```bash
-cd Inventory-Management-System
-```
-
-### 3. Run the Python Server
-
-```bash
+git clone https://github.com/usamaalikramat-blip/Inventory-Management-System-using-Python-HTML-CSS-JavaScript.git
+cd Inventory-Management-System-using-Python-HTML-CSS-JavaScript
 python Inventry_Managment_System.py
 ```
 
-### 4. Open in Browser
+Open `http://127.0.0.1:8000` in your browser. Set the `IMS_PORT` environment variable to choose a different local port. Press Ctrl+C to stop the server.
 
+## Repository structure
+
+| File | Purpose |
+| --- | --- |
+| `Inventry_Managment_System.py` | HTTP server, inventory store and API |
+| `index.html` | Dashboard and forms |
+| `style.css` | Interface styling |
+| `app.js` | Client-side interactions and API requests |
+| `inventory.json` | Empty starter data store |
+| `test_inventory.py` | Automated smoke tests |
+| `anas.zip` | Original project archive, preserved for reference |
+
+The source files were extracted from the original project ZIP; logs and Python bytecode are intentionally excluded. The extracted source also includes small validation, URL handling and input-rendering safeguards.
+
+## API
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/products` | List products and summary |
+| GET | `/api/search?id=PRODUCT_ID` | Find a product |
+| POST | `/api/products` | Add a product |
+| PUT | `/api/products/PRODUCT_ID` | Update a product |
+| DELETE | `/api/products/PRODUCT_ID` | Delete a product |
+
+## Tests
+```bash
+python -m unittest -v test_inventory.py
 ```
-http://localhost:8000
-```
 
----
+The tests use temporary data and exercise CRUD, summary calculations, request validation and static file handling.
 
-## 📌 Main Functions
+## Future improvements
+- User authentication and role-based access
+- Database-backed persistence and concurrent-write handling
+- Reports, categories and barcode integration
 
-- load_products()
-- save_products()
-- add_product()
-- update_product()
-- delete_product()
-- all_products()
-- find_product()
-- summary()
-- stock_status()
-- run_server()
-
----
-
-## 📖 Concepts Used
-
-- Object-Oriented Programming (OOP)
-- CRUD Operations
-- JSON File Handling
-- REST API
-- HTTP Requests
-- Dictionaries
-- Lists
-- Functions
-- Input Validation
-
----
-
-## 🎯 Future Improvements
-
-- User Login System
-- MySQL Database Integration
-- Dashboard with Charts
-- Barcode Scanner
-- Export Inventory Reports
-- Product Categories
-- Search Filters
-
----
-
-## 👨‍💻 Developed By
-
-- Annas
-- Qasam
-- Usama
-
----
-
-## 📄 License
-
-This project is developed for educational purposes as part of the Programming Fundamentals course.
+**Usage note:** This is a local educational application, not a hardened multi-user production service. It binds to localhost by default and has no authentication. Do not expose it directly to the internet.
